@@ -21,4 +21,11 @@ public class TemplateModule {
     String name;
     String description;
     List<TemplateParameter> moduleParameters = new ArrayList<>();
+
+    /**
+     * Never null: a module declared without (or with an empty) 'module-parameters' entry has no parameters.
+     */
+    public List<TemplateParameter> getModuleParameters() {
+        return moduleParameters == null ? List.of() : moduleParameters;
+    }
 }
